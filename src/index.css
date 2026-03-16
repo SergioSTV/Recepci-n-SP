@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Arial", sans-serif;
+  --font-serif: "Arial", sans-serif;
+}
+
+@layer base {
+  html {
+    font-size: 14px;
+  }
+  
+  body {
+    font-family: "Arial", sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #1A1A1A;
+  }
+
+  /* Force all text sizes to stay within 11-14px range */
+  .text-xs, .text-\[10px\], .text-\[11px\] {
+    font-size: 11px !important;
+  }
+  
+  .text-sm, .text-base, .text-lg, .text-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl {
+    font-size: 14px !important;
+  }
+
+  /* Specific overrides for the requested range */
+  h1, h2, h3, h4, h5, h6 {
+    font-size: 14px !important;
+    font-weight: bold !important;
+  }
+
+  p, span, div, button, input, textarea, select {
+    font-size: 13px; /* Middle ground */
+  }
+
+  .font-serif {
+    font-family: "Arial", sans-serif !important;
+  }
+}

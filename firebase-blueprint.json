@@ -1,0 +1,103 @@
+{
+  "entities": {
+    "LogEntry": {
+      "title": "Log Entry",
+      "description": "An entry in the reception log book",
+      "type": "object",
+      "properties": {
+        "category": { 
+          "type": "string", 
+          "enum": ["Particulares", "Grupos", "Despertadores", "Contactos", "Info Importante", "Incidencias"],
+          "description": "Category of the log entry" 
+        },
+        "title": { "type": "string", "description": "Short title or subject" },
+        "content": { "type": "string", "description": "Detailed information" },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"], "description": "Priority level" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the entry was created" },
+        "createdBy": { "type": "string", "description": "UID of the user who created the entry" },
+        "authorName": { "type": "string", "description": "Name of the receptionist" },
+        "isResolved": { "type": "boolean", "description": "Whether the issue/task is resolved" },
+        "showInDashboard": { "type": "boolean", "description": "Whether to show this entry in the main dashboard" },
+        "highlightColor": { "type": "string", "description": "Background color to highlight the entry" },
+        "groupDetails": {
+          "type": "object",
+          "properties": {
+            "code": { "type": "string" },
+            "bono": { "type": "string" },
+            "tasa": { "type": "string" },
+            "tasaDecl": { "type": "string" },
+            "deposito": { "type": "string" },
+            "picnics": { "type": "string" },
+            "alergias": { "type": "string" },
+            "phones": { "type": "string" },
+            "color": { "type": "string" }
+          }
+        },
+        "contactDetails": {
+          "type": "object",
+          "properties": {
+            "phone": { "type": "string" },
+            "email": { "type": "string" },
+            "company": { "type": "string" },
+            "position": { "type": "string" },
+            "notes": { "type": "string" }
+          }
+        }
+      },
+      "required": ["category", "title", "content", "createdAt", "createdBy", "authorName"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A system user",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "User's full name" },
+        "email": { "type": "string", "format": "email", "description": "User's email" },
+        "role": { "type": "string", "enum": ["receptionist", "admin"], "description": "User's role in the system" }
+      },
+      "required": ["name", "email", "role"]
+    },
+    "LogComment": {
+      "title": "Log Comment",
+      "description": "A comment on a log entry",
+      "type": "object",
+      "properties": {
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string" },
+        "authorName": { "type": "string" }
+      },
+      "required": ["content", "createdAt", "createdBy", "authorName"]
+    },
+    "FCMToken": {
+      "title": "FCM Token",
+      "description": "A device token for push notifications",
+      "type": "object",
+      "properties": {
+        "token": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "email": { "type": "string" },
+        "name": { "type": "string" }
+      },
+      "required": ["token", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "logs": {
+      "schema": "LogEntry",
+      "description": "Collection of reception log entries"
+    },
+    "logs/{logId}/comments": {
+      "schema": "LogComment",
+      "description": "Subcollection of comments for a log entry"
+    },
+    "users": {
+      "schema": "User",
+      "description": "Collection of system users"
+    },
+    "fcm_tokens": {
+      "schema": "FCMToken",
+      "description": "Collection of device tokens for push notifications"
+    }
+  }
+}
